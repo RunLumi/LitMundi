@@ -11,3 +11,8 @@ public/downloads/
 public/social/
 review-packets/
 __pycache__/
+
+# Generated hosting output
+.hosting/
+.wrangler/
+node_modules/

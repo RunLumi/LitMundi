@@ -1,5 +1,5 @@
 /**
- * Public paths must remain valid when the site is hosted below /LitMundi/.
+ * Public paths must remain valid when the site is hosted below /litmundi/.
  * Keep this helper as the sole source for internal page and asset URLs.
  * To migrate to a custom domain, change Astro's site/base configuration.
  */

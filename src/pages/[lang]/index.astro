@@ -62,7 +62,7 @@ const structuredData={
 </div>
 <script>
   import {normalizeQuery} from '../../../scripts/lib/reader-data.mjs';
-  import {createSearchController,type SearchEdition} from '../../../scripts/lib/search.mjs';
+  import {createSearchController,loadSearchRecords,type SearchEdition} from '../../../scripts/lib/search.mjs';
   const form=document.querySelector<HTMLFormElement>('#collection-search');
   if(form){
     form.hidden=false;
@@ -77,11 +77,7 @@ const structuredData={
     const editionList=editionResults.querySelector('ol')!;
     const reviewLabels:Record<string,string>=JSON.parse(form.dataset.reviewLabels!);
     const labels:{editions:string;works:string}=JSON.parse(form.dataset.searchLabels!);
-    const controller=createSearchController(async()=>{
-      const response=await fetch(form.dataset.index!);
-      if(!response.ok)throw new Error('Search unavailable');
-      return response.json();
-    });
+    const controller=createSearchController(()=>loadSearchRecords(form.dataset.index!));
     const filter=(workIds?:Set<string>)=>cards.forEach(card=>{
       card.hidden=Boolean((author.value&&card.dataset.author!==author.value)||(language.value&&!card.dataset.languages?.split(' ').includes(language.value))||(workIds&&!workIds.has(card.dataset.workId!)));
     });

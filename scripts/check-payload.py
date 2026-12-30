@@ -100,7 +100,7 @@ def analyze(dist, canonical_base):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dist", type=Path, default=Path(__file__).resolve().parent.parent / "dist")
-    parser.add_argument("--canonical-base", default="https://streamentry.github.io/LitMundi/")
+    parser.add_argument("--canonical-base", default="https://runlumi.app/litmundi/")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     report = analyze(args.dist, args.canonical_base.rstrip("/") + "/")

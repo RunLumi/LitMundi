@@ -1,11 +1,11 @@
-# GitHub Pages deployment
+# Deployment
 
 ## Target and routes
 
 - Repository: <https://github.com/streamentry/LitMundi>
-- Canonical site: <https://streamentry.github.io/LitMundi/>
-- Interface roots: `/LitMundi/en/`, `/LitMundi/vi/`, `/LitMundi/fr/`, `/LitMundi/es/`.
-- No custom domain is configured. Do not add a CNAME without verified ownership and DNS.
+- Canonical site: <https://runlumi.app/litmundi/>
+- Interface roots: `/litmundi/en/`, `/litmundi/vi/`, `/litmundi/fr/`, `/litmundi/es/`.
+- Mirror: <https://runlumi.github.io/LitMundi/>, which links each page to its canonical address. See [Hosting](HOSTING.md).
 
 The target URL and local build do not prove a new release is live. Record the completed deployment run and verify production after merge.
 
@@ -18,9 +18,9 @@ The pinned [workflow](../.github/workflows/ci.yml) runs on PRs, pushes to `main`
 3. Report quality state, run tests, build the static site and generated publication downloads, and verify routes, links, SEO and draft exclusion.
 4. Export the editorial archive and run deterministic, isolated offline restoration checks.
 5. Upload the archive ZIP and manifest digest as a workflow artifact with **30-day retention**.
-6. On `main` only, upload `dist/` and deploy through GitHub Pages with short-lived Actions OIDC credentials.
+6. On `main` only, deploy `dist/` to Cloudflare, verify it live, then publish the GitHub Pages mirror made from the same build.
 
-PRs do not deploy production. The archive artifact includes labelled editorial drafts and rights restrictions; it is separate from website downloads and is not an independent mirror. Deployments are serialized per ref. No personal access token or site-owned login secret is needed.
+PRs do not deploy production. The archive artifact includes labelled editorial drafts and rights restrictions; it is separate from website downloads and is not an independent mirror. Deployments are serialized per ref. The Cloudflare job needs the two repository secrets listed in [Hosting](HOSTING.md).
 
 ## Local release checks
 
@@ -60,7 +60,7 @@ Retain observed checks and failures in [verification records](verification/READM
 
 ## Sitemap discovery and search submission
 
-The primary index is <https://streamentry.github.io/LitMundi/sitemap-index.xml>.
+The primary index is <https://runlumi.app/litmundi/sitemap-index.xml>.
 It references separate English, Vietnamese, French and Spanish sitemap files,
 with automatic splitting when a language exceeds a protocol limit. The previous
 `sitemap.xml` URL serves a compatibility copy of the index. See [Search discovery](SEO.md)
@@ -81,9 +81,9 @@ largest reader pages. It compares live canonical pages before and after a releas
 capturing both snapshots afterward loses the changes you intended to report.
 
 ```sh
-npm run indexnow -- snapshot --base https://streamentry.github.io/LitMundi/ --output /tmp/litmundi-before.json
+npm run indexnow -- snapshot --base https://runlumi.app/litmundi/ --output /tmp/litmundi-before.json
 # Deploy and verify the intended release before continuing.
-npm run indexnow -- snapshot --base https://streamentry.github.io/LitMundi/ --output /tmp/litmundi-after.json
+npm run indexnow -- snapshot --base https://runlumi.app/litmundi/ --output /tmp/litmundi-after.json
 npm run indexnow -- plan --before /tmp/litmundi-before.json --after /tmp/litmundi-after.json --output /tmp/litmundi-indexnow-plan.json
 ```
 
@@ -94,12 +94,12 @@ the immutable plan and response report so a failed batch can be retried without
 guessing the previous deployment. This manual release step is separate from
 Google Search Console submission and from the GitHub Pages deployment result.
 
-The effective robots URL is **<https://streamentry.github.io/robots.txt>**.
-`/LitMundi/robots.txt` is a project-level file and does not govern crawlers. If the
+The effective robots URL is **<https://runlumi.app/robots.txt>**.
+`/litmundi/robots.txt` is a project-level file and does not govern crawlers. If the
 origin-root site is controlled, preserve its existing policy and add:
 
 ```text
-Sitemap: https://streamentry.github.io/LitMundi/sitemap-index.xml
+Sitemap: https://runlumi.app/litmundi/sitemap-index.xml
 ```
 
 This requires the origin-root deployment; it cannot be achieved by writing a file
@@ -111,6 +111,6 @@ must recheck this boundary together with all absolute sitemap and canonical URLs
 
 For a new fork, an administrator may need to select **Settings → Pages → Build and deployment → GitHub Actions**. The original repository's initial Pages deployment was established on 2026-10-31. If `configure-pages` lacks administration permission, configure the setting rather than adding a PAT secret.
 
-For a route 404, check Astro's `/LitMundi/` base and shared URL helpers, then run `verify:build`. For a stale site, inspect the actual deployment run and cache propagation. A successful PR build intentionally has no deployment. Archive failures must be fixed before treating the snapshot as restorable.
+For a route 404, check Astro's `/litmundi/` base and shared URL helpers, then run `verify:build`. For a stale site, inspect the actual deployment run and cache propagation. A successful PR build intentionally has no deployment. Archive failures must be fixed before treating the snapshot as restorable.
 
 A later domain migration requires updating the site/base configuration and verification assumptions while preserving work, edition and passage IDs and redirects where available. GitHub Pages remains replaceable distribution; use [Preservation](PRESERVATION.md) for independent recovery.

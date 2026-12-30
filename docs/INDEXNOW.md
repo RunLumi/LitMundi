@@ -18,7 +18,7 @@ re-send, and the sitemap covers those pages.
 To preview a plan without sending it, build the site and run:
 
 ```sh
-node scripts/indexnow-ci.mjs plan dist https://streamentry.github.io/LitMundi/ /tmp/indexnow-plan.json
+node scripts/indexnow-ci.mjs plan dist https://runlumi.app/litmundi/ /tmp/indexnow-plan.json
 ```
 
 ## Manual utility
@@ -40,7 +40,7 @@ not establish ownership in webmaster accounts.
 The release owner publishes one stable UTF-8 key file at:
 
 ```text
-https://streamentry.github.io/LitMundi/KEY.txt
+https://runlumi.app/litmundi/KEY.txt
 ```
 
 Replace `KEY` with the actual generated token. The filename must be that token
@@ -51,7 +51,7 @@ byte**. Do not generate a different key on each build.
 The generated token proves control through a publicly readable file. It is not a
 paid account credential, a private site login or a personal access token. The
 utility needs no additional authentication secret. Its `keyLocation` is always
-inside the configured project base, so the key covers `/LitMundi/`; it cannot
+inside the configured project base, so the key covers `/litmundi/`; it cannot
 authorize notifications for other projects on the same host. A root robots.txt
 change is not required for this mechanism.
 
@@ -69,7 +69,7 @@ infer deployment history from Git's `before` SHA.
 
 ```sh
 python3 scripts/indexnow.py snapshot \
-  --base https://streamentry.github.io/LitMundi/ \
+  --base https://runlumi.app/litmundi/ \
   --output /tmp/litmundi-indexnow-before.json
 ```
 
@@ -90,7 +90,7 @@ After production serves the intended release:
 
 ```sh
 python3 scripts/indexnow.py snapshot \
-  --base https://streamentry.github.io/LitMundi/ \
+  --base https://runlumi.app/litmundi/ \
   --output /tmp/litmundi-indexnow-after.json
 ```
 

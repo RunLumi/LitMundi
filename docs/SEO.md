@@ -34,14 +34,14 @@ checked on 23 December 2026.
 
 | File | Purpose |
 | --- | --- |
-| [`sitemap-index.xml`](https://streamentry.github.io/LitMundi/sitemap-index.xml) | Primary index to submit to search engines |
-| [`sitemap.xml`](https://streamentry.github.io/LitMundi/sitemap.xml) | Compatibility copy of the index at the previously published sitemap URL |
-| [`sitemap-en.xml`](https://streamentry.github.io/LitMundi/sitemap-en.xml) | Canonical URLs under `/LitMundi/en/` |
-| [`sitemap-vi.xml`](https://streamentry.github.io/LitMundi/sitemap-vi.xml) | Canonical URLs under `/LitMundi/vi/` |
-| [`sitemap-fr.xml`](https://streamentry.github.io/LitMundi/sitemap-fr.xml) | Canonical URLs under `/LitMundi/fr/` |
-| [`sitemap-es.xml`](https://streamentry.github.io/LitMundi/sitemap-es.xml) | Canonical URLs under `/LitMundi/es/` |
+| [`sitemap-index.xml`](https://runlumi.app/litmundi/sitemap-index.xml) | Primary index to submit to search engines |
+| [`sitemap.xml`](https://runlumi.app/litmundi/sitemap.xml) | Compatibility copy of the index at the previously published sitemap URL |
+| [`sitemap-en.xml`](https://runlumi.app/litmundi/sitemap-en.xml) | Canonical URLs under `/litmundi/en/` |
+| [`sitemap-vi.xml`](https://runlumi.app/litmundi/sitemap-vi.xml) | Canonical URLs under `/litmundi/vi/` |
+| [`sitemap-fr.xml`](https://runlumi.app/litmundi/sitemap-fr.xml) | Canonical URLs under `/litmundi/fr/` |
+| [`sitemap-es.xml`](https://runlumi.app/litmundi/sitemap-es.xml) | Canonical URLs under `/litmundi/es/` |
 
-All sitemap files live directly under `/LitMundi/`, within the scope of the URLs
+All sitemap files live directly under `/litmundi/`, within the scope of the URLs
 they describe. Files are generated from the public route inventory at build time,
 with absolute HTTPS URLs, UTF-8 encoding and XML escaping. They are partitioned
 automatically before exceeding either protocol limit: 50,000 URLs or 52,428,800
@@ -117,31 +117,23 @@ itself and cannot safely be inferred from the newest page in that file. Optional
 `priority` and `changefreq` fields are omitted; Google and Bing ignore them.
 Rebuilding an unchanged clean revision produces the same sitemap contents.
 
-## Discovery and the GitHub Pages robots.txt boundary
+## Discovery and the robots.txt boundary
 
 The effective robots policy for this host is
-`https://streamentry.github.io/robots.txt`. A file at
-`https://streamentry.github.io/LitMundi/robots.txt` is inside a project subdirectory
+`https://runlumi.app/robots.txt`. A file at
+`https://runlumi.app/litmundi/robots.txt` is inside a project subdirectory
 and **does not control crawler access**. Publishing that project file does not
 prove that the host-root policy permits crawling or advertises this sitemap.
-
-**Observed 2026-11-01:** a read-only HTTPS check returned **404** for the host-root
-robots.txt and **200** for the project's robots.txt. A missing root robots.txt
-does not block crawling, but it supplies no sitemap declaration. The project's
-200 response does not fill that gap. This change does not modify the separate
-origin-root deployment.
 
 Where the host-root site is controlled, add this line to its existing robots.txt
 without replacing unrelated rules:
 
 ```text
-Sitemap: https://streamentry.github.io/LitMundi/sitemap-index.xml
+Sitemap: https://runlumi.app/litmundi/sitemap-index.xml
 ```
 
 That file belongs to the origin-root deployment, not this project's output.
-Inspect its current response before changing it. For a future custom-domain
-deployment, generate URLs from the new site/base configuration and recheck the
-effective origin-root robots policy.
+Inspect its current response before changing it.
 
 HTML pages advertise the index. For explicit search-engine discovery, use the
 verified site in Google Search Console and Bing Webmaster Tools and submit the

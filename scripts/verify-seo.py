@@ -8,7 +8,7 @@ from lib.seo_validation import verify_build
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--canonical-base", default="https://streamentry.github.io/LitMundi/")
+    parser.add_argument("--canonical-base", default="https://runlumi.app/litmundi/")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     result = verify_build(Path(__file__).resolve().parent.parent, args.canonical_base.rstrip("/") + "/")
