@@ -47,7 +47,7 @@ const badge=category==='ai'?t.aiReviewed:category==='human'?t.humanReviewed:cate
 const publicCatalog=publicWorks(),position=publicCatalog.findIndex(work=>work.id===w.id);
 const previous=position>0?publicCatalog[position-1]:null,next=position>=0?publicCatalog[position+1]:null;
 const previousEdition=previous?bestEdition(previous,e.language):null,nextEdition=next?bestEdition(next,e.language):null;
-const feedback='https://github.com/streamentry/LitMundi/issues/new?'+new URLSearchParams({title:'Reading feedback: '+w.id,body:'## What I read\nWork: '+w.id+'\nEdition: '+e.id+'\n\n## Did you finish the work? Where did you stop?\n\n## What made reading easier or harder?\n\n## Would you return or recommend it? Why?\n\n## A specific improvement\n\nPlease do not include personal or sensitive information. This is a public GitHub issue.'}).toString();
+const feedback='https://github.com/RunLumi/LitMundi/issues/new?'+new URLSearchParams({title:'Reading feedback: '+w.id,body:'## What I read\nWork: '+w.id+'\nEdition: '+e.id+'\n\n## Did you finish the work? Where did you stop?\n\n## What made reading easier or harder?\n\n## Would you return or recommend it? Why?\n\n## A specific improvement\n\nPlease do not include personal or sensitive information. This is a public GitHub issue.'}).toString();
 const editionReference=(edition:typeof e)=>{
   const url=new URL(canonicalEditionPath(edition),Astro.site).href;
   return {'@type':'CreativeWork','@id':url+'#edition',url,identifier:edition.id,name:editionTitle(w,edition),inLanguage:edition.language};

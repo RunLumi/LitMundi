@@ -56,7 +56,7 @@ def correction_problems(markup, work, edition, source, texts):
     anchors = [attrs for _, attrs, _ in elements(markup, "a") if attrs.get("id") == "suggest-correction"]
     link = urlparse(anchors[0].get("href", "")) if anchors else urlparse("")
     expected = {"template": ["translation-correction.yml"], "work": [work["id"]], "edition": [edition["id"]], "segment": ["(whole edition)"]}
-    if (link.scheme, link.netloc, link.path) != ("https", "github.com", "/streamentry/LitMundi/issues/new") or parse_qs(link.query) != expected:
+    if (link.scheme, link.netloc, link.path) != ("https", "github.com", "/RunLumi/LitMundi/issues/new") or parse_qs(link.query) != expected:
         problems.append("Edition correction link is missing or names the wrong work/edition")
     if '/correction-links.js"' not in markup:
         problems.append("Passage correction script is not loaded")

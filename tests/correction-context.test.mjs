@@ -6,7 +6,7 @@ import {correctionFor,passageCorrectionHref} from '../public/correction-links.js
 
 test('a built correction link is recognised, and its identifiers survive encoding',()=>{
   const url=new URL(correctionUrl('eliot-middlemarch','ed & é','eliot-middlemarch:6.514'));
-  assert.equal(url.origin+url.pathname,'https://github.com/streamentry/LitMundi/issues/new');
+  assert.equal(url.origin+url.pathname,'https://github.com/RunLumi/LitMundi/issues/new');
   assert.equal(url.searchParams.get('work'),'eliot-middlemarch');
   assert.equal(url.searchParams.get('edition'),'ed & é');
   assert.equal(url.searchParams.get('segment'),'eliot-middlemarch:6.514');

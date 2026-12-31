@@ -4,7 +4,7 @@ Contribute a correction, source witness, bibliographic evidence, AI assessment o
 
 ## Report a concern or reading experience
 
-Open a passage's correction link or choose a [GitHub issue form](https://github.com/streamentry/LitMundi/issues/new/choose). Include the work ID, edition ID, stable passage ID, current wording, proposed wording, exact source and rationale. Do not paste a modern copyrighted translation without permission. GitHub owns sign-in; LitMundi has no account or credential store.
+Open a passage's correction link or choose a [GitHub issue form](https://github.com/RunLumi/LitMundi/issues/new/choose). Include the work ID, edition ID, stable passage ID, current wording, proposed wording, exact source and rationale. Do not paste a modern copyrighted translation without permission. GitHub owns sign-in; LitMundi has no account or credential store.
 
 The reading-experience form asks what you read, whether you finished, where you stopped, what helped or hindered, and whether you would return or recommend it. Describe an actual reading. Public issues should not contain personal or sensitive information.
 

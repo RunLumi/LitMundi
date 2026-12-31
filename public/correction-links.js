@@ -5,7 +5,7 @@
 //
 // This file is served as written (it is not bundled), so it repeats the address built by
 // scripts/lib/correction-context.mjs. tests/correction-context.test.mjs keeps the two equal.
-const FORM='https://github.com/streamentry/LitMundi/issues/new?template=translation-correction.yml';
+const FORM='https://github.com/RunLumi/LitMundi/issues/new?template=translation-correction.yml';
 
 export function passageCorrectionHref(work,edition,segment){
   return FORM+'&'+new URLSearchParams({work,edition,segment});
