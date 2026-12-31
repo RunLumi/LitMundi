@@ -82,7 +82,7 @@ const breadcrumbs=[{name:d.collection,href:pagePath(lang)},{name:title,href:page
   </div></section>
   {drafts.length>0&&<section class="section" aria-labelledby="draft-list"><h2 id="draft-list">{t.manuscript}</h2><p class="muted">{t.draftNotice}</p><div class="grid">
     {drafts.map(e=><article class="card draft-card"><span class="pill pending">{t.awaitingReview}</span><h3>{languageNames[e.language]??e.language}</h3><p>{t.notAvailable}</p><a href={pagePath(lang,'quality')}>{t.qualityLink}</a></article>)}
-  </div><p><a href="https://github.com/streamentry/LitMundi/issues/2">{t.reviewVolunteer} <span aria-hidden="true">↗</span></a></p></section>}
+  </div><p><a href="https://github.com/RunLumi/LitMundi/issues/2">{t.reviewVolunteer} <span aria-hidden="true">↗</span></a></p></section>}
   <section class="section policy-body"><p class="muted">{t.noGap}</p><a href={pagePath(lang)}>← {t.back}</a></section>
 </div>
 </Base>

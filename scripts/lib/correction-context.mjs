@@ -1,7 +1,7 @@
 // Correction links open the repository's issue form with the text identity filled in.
 // The form holds the headings and instructions, so they are not repeated in every link:
 // a novel has thousands of passages, and each reader page is built once per interface language.
-const NEW_ISSUE='https://github.com/streamentry/LitMundi/issues/new';
+const NEW_ISSUE='https://github.com/RunLumi/LitMundi/issues/new';
 export const CORRECTION_FORM='translation-correction.yml';
 
 export function correctionUrl(workId,editionId,segment='(whole edition)'){

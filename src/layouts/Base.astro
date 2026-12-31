@@ -24,7 +24,7 @@ const siteGraph={
   '@context':'https://schema.org',
   '@graph':[
     {'@type':'Organization','@id':publisherId,name:'LitMundi',url:projectUrl,
-      sameAs:['https://github.com/streamentry/LitMundi'],
+      sameAs:['https://github.com/RunLumi/LitMundi'],
       logo:{'@type':'ImageObject',url:new URL(assetPath('social/logo.png'),Astro.site).href,width:512,height:512}},
     {'@type':'WebSite','@id':websiteId,name:'LitMundi',url:projectUrl,inLanguage:[...supported],publisher:{'@id':publisherId}},
     ...(breadcrumbs.length>1?[{'@type':'BreadcrumbList','@id':canonical.href+'#breadcrumbs',
@@ -103,11 +103,11 @@ const names=localeNames;
       <div><a class="logo" href={pagePath(lang)}>LitMundi<span aria-hidden="true">.</span></a><p>{t.footer}</p></div>
       <nav aria-label={t.preservation}>
         <a href={pagePath(lang,'about')}>{d.about}</a>
-        <a href="https://github.com/streamentry/LitMundi/blob/main/LICENSE">{t.codeLicense}</a>
-        <a href="https://github.com/streamentry/LitMundi/blob/main/docs/PRESERVATION.md">{t.preservation}</a>
+        <a href="https://github.com/RunLumi/LitMundi/blob/main/LICENSE">{t.codeLicense}</a>
+        <a href="https://github.com/RunLumi/LitMundi/blob/main/docs/PRESERVATION.md">{t.preservation}</a>
         <a href={assetPath('sitemap-index.xml')}>{t.sitemap}</a>
-        <a href="https://github.com/streamentry/LitMundi/issues">{t.github}</a>
-        <a href="https://github.com/streamentry/LitMundi/issues/new?template=reader-feedback.yml">{t.readerFeedback}</a>
+        <a href="https://github.com/RunLumi/LitMundi/issues">{t.github}</a>
+        <a href="https://github.com/RunLumi/LitMundi/issues/new?template=reader-feedback.yml">{t.readerFeedback}</a>
       </nav>
     </div>
   </footer>
