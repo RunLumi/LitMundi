@@ -13,6 +13,31 @@ const yieldToMain=()=>new Promise(resolve=>setTimeout(resolve,0));
 const emptyResults=()=>({editions:[],passages:[],passageCount:0,workIds:new Set()});
 
 /**
+ * Load the edition list, then the passage file of each work, as one set of records.
+ * The text is split by work because one file for the whole library exceeds the
+ * host's 25 MiB limit per file.
+ * @param {string} url
+ * @param {(url:string)=>Promise<Response>} fetchImpl
+ * @returns {Promise<SearchRecord[]>}
+ */
+export async function loadSearchRecords(url,fetchImpl=address=>fetch(address)) {
+  const load=async address=>{
+    const response=await fetchImpl(address);
+    if(!response.ok)throw new Error('Search unavailable');
+    return response.json();
+  };
+  const editions=await load(url);
+  const folder=url.replace(/[^/]*$/,'');
+  const paths=[...new Set(editions.map(edition=>edition.passagesPath))];
+  const byPath=new Map(await Promise.all(paths.map(async path=>[path,await load(folder+path)])));
+  return editions.map(({passagesPath,...edition})=>{
+    const passages=byPath.get(passagesPath)[edition.editionId];
+    if(!passages)throw new Error('Search passages missing: '+edition.editionId);
+    return {...edition,passages};
+  });
+}
+
+/**
  * Prepare the existing published-only endpoint once. Keeping metadata separate
  * prevents an author/title match from turning every paragraph into a result.
  * The original text is retained for excerpts; normalization never changes it.

@@ -12,7 +12,7 @@ import {createGitLastmod} from '../scripts/lib/sitemap-lastmod.mjs';
 for(const name of Object.keys(process.env))if(name.startsWith('GIT_'))delete process.env[name];
 
 const read=path=>JSON.parse(readFileSync(path,'utf8'));
-const options={works:read('corpus/catalog/works.json'),editions:read('corpus/catalog/editions.json'),locales:Object.keys(read('src/lib/locales.json')),site:'https://streamentry.github.io',base:'/LitMundi/'};
+const options={works:read('corpus/catalog/works.json'),editions:read('corpus/catalog/editions.json'),locales:Object.keys(read('src/lib/locales.json')),site:'https://runlumi.app',base:'/litmundi/'};
 // Publication transitions must remain testable after every real draft ships.
 const fixture=()=>({
   works:[

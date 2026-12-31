@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {correctionTarget,correctionUrl,segmentsWithCorrectionLink,CORRECTION_ANCHOR} from './lib/correction-context.mjs';
 import {alignedPassages,isPublicEdition,reviewCategory,editionTitle,preferredEdition} from './lib/reader-data.mjs';
 
-const base='/LitMundi/',origin='https://streamentry.github.io';
+const base='/litmundi/',origin='https://runlumi.app';
 const read=path=>JSON.parse(readFileSync(path,'utf8'));
 const locales=Object.keys(read('src/lib/locales.json'));
 const languageNames=read('corpus/catalog/languages.json');
@@ -119,7 +119,11 @@ for(const file of htmlFiles){
 const seoReport=JSON.parse(execFileSync('python3',['scripts/verify-seo.py','--json'],{encoding:'utf8',maxBuffer:64*1024*1024}));
 const indexed=seoReport.urls;
 const sitemap=seoReport.child_sitemaps.map(name=>readFileSync('dist/'+name,'utf8')).join('\n');
-const search=read('dist/search-index.json');
+const search=read('dist/search-index.json').map(({passagesPath,...entry})=>{
+  assert.equal(passagesPath,'search/'+entry.workId+'.json','Unexpected search passage file: '+entry.editionId);
+  return {...entry,passages:read('dist/search/'+entry.workId+'.json')[entry.editionId]};
+});
+assert.deepEqual(readdirSync('dist/search').sort(),visible.map(work=>work.id+'.json').sort(),'Search passage files must cover only public works');
 assert.deepEqual(search.map(item=>item.editionId).sort(),published.map(edition=>edition.id).sort(),'Search must contain all and only public editions');
 const downloadNames=published.flatMap(edition=>['json','txt','epub','tsv'].map(format=>edition.id+'.'+format));
 assert.deepEqual(read('dist/downloads/manifest.json').files.map(file=>file.path).sort(),[...downloadNames].sort(),'Download manifest must contain exactly public editions');

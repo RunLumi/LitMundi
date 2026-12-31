@@ -75,7 +75,7 @@ export function renderTodo(backlog,context){
     for(const item of items.slice(offset,offset+50)){
       const edition=context.editions.find(e=>e.id===item.publication_edition_id);
       const title=safe(item.title),source=sources.get(item.source_ids[0]);
-      const reader=edition?' · [Đọc bản dịch](https://streamentry.github.io/LitMundi/vi/read/'+item.id+'/'+edition.id+'/)' : '';
+      const reader=edition?' · [Đọc bản dịch](https://runlumi.app/litmundi/vi/read/'+item.id+'/'+edition.id+'/)' : '';
       out.push(`- [${item.status==='published'?'x':' '}] **${String(item.queue_order).padStart(3,'0')}. ${safe(item.author)} — ${title}** · ${item.original_language} · ${item.form.replaceAll('_',' ')} · **${labels[item.status]}** · [Evidence](${source.url})${reader}`);
     }
     out.push('');

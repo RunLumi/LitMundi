@@ -149,7 +149,7 @@ def title_problems(markup, work, edition, tag="h1", page_title=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", default="https://streamentry.github.io/LitMundi/")
+    parser.add_argument("--base", default="https://runlumi.app/litmundi/")
     parser.add_argument("--canonical-base", help="Expected canonical site URL, if --base points to a local preview")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -206,7 +206,7 @@ def main():
         jobs[route] = (200, "social-image", dimensions)
     for route, kind in [("", "root"), ("sitemap-index.xml", "sitemap-index"), ("sitemap.xml", "sitemap-index"),
                         *((name, "sitemap-child") for name in child_by_name),
-                        ("robots.txt", "robots"), ("search-index.json", "search"), ("downloads/manifest.json", "download-manifest"),
+                        ("robots.txt", "robots"), ("search-index.json", "search"), *(("search/" + work_id + ".json", "search-passages") for work_id in sorted({edition["work_id"] for edition in published})), ("downloads/manifest.json", "download-manifest"),
                         ("correction-links.js", "correction-script")]:
         jobs[route] = (200, kind, None)
     jobs["this-route-must-not-exist/"] = (404, "excluded", None)
@@ -352,12 +352,16 @@ def main():
                             target = published_by_id.get(record["editionId"])
                             if not target:
                                 continue
-                            expected_passages = [[identifier, texts[target["id"]][identifier]] for identifier in structures[target["work_id"]]]
-                            if record["passages"] != expected_passages or record.get("reviewCategory") != review_category(target) or record.get("language") != target["language"]:
+                            if record.get("passagesPath") != "search/" + target["work_id"] + ".json" or record.get("reviewCategory") != review_category(target) or record.get("language") != target["language"]:
                                 problems.append("Search differs from canonical text/review metadata: " + target["id"])
                             work = works_by_id[target["work_id"]]
                             if record.get("title") != edition_title(work, target) or record.get("originalTitle") != work["title"] or record.get("titleLanguage") != (target["language"] if target.get("title") else work["original_language"]):
                                 problems.append("Search must preserve both edition and original titles: " + target["id"])
+                    if kind == "search-passages":
+                        work_id = Path(route).stem
+                        expected_text = {item["id"]: [[identifier, texts[item["id"]][identifier]] for identifier in structures[work_id]] for item in published if item["work_id"] == work_id}
+                        if json.loads(text) != expected_text:
+                            problems.append("Search passages differ from canonical text: " + work_id)
                     if kind in ("sitemap-index", "sitemap-child"):
                         if content_type not in ("application/xml", "text/xml"):
                             problems.append("Sitemap must be served as XML")

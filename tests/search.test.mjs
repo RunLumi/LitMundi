@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {prepareSearchIndex,searchIndex,createSearchController} from '../scripts/lib/search.mjs';
+import {prepareSearchIndex,searchIndex,createSearchController,loadSearchRecords} from '../scripts/lib/search.mjs';
 import {isPublicEdition,editionTitle,reviewCategory} from '../scripts/lib/reader-data.mjs';
 
 const immediate=async()=>{};
@@ -142,4 +142,18 @@ test('the actual public Machado editions resolve title and author searches witho
     assert.deepEqual(result.passages.map(passage=>passage.id??passage.passageId).sort(),literal);
     assert.equal(result.passageCount,literal.length);
   }
+});
+
+test('search records are rebuilt from the edition list and one passage file per work',async()=>{
+  const files={
+    '/base/index.json':[{editionId:'a-en',workId:'a',passagesPath:'search/a.json'},{editionId:'a-fr',workId:'a',passagesPath:'search/a.json'},{editionId:'b-en',workId:'b',passagesPath:'search/b.json'}],
+    '/base/search/a.json':{'a-en':[['a:1','One']],'a-fr':[['a:1','Un']]},'/base/search/b.json':{'b-en':[['b:1','Two']]},
+  };
+  const requested=[];
+  const from=source=>async url=>{requested.push(url);return url in source?Response.json(source[url]):new Response('',{status:404});};
+  assert.deepEqual(await loadSearchRecords('/base/index.json',from(files)),[
+    {editionId:'a-en',workId:'a',passages:[['a:1','One']]},{editionId:'a-fr',workId:'a',passages:[['a:1','Un']]},{editionId:'b-en',workId:'b',passages:[['b:1','Two']]}]);
+  assert.deepEqual(requested,['/base/index.json','/base/search/a.json','/base/search/b.json']);
+  await assert.rejects(loadSearchRecords('/base/index.json',from({'/base/index.json':files['/base/index.json']})),/Search unavailable/);
+  await assert.rejects(loadSearchRecords('/base/index.json',from({...files,'/base/search/b.json':{}})),/passages missing: b-en/);
 });
