@@ -18,7 +18,7 @@ const passagesFor=edition=>{const text=read(edition.content_path);return read('c
 const files=[];
 function visit(directory){for(const entry of readdirSync(directory,{withFileTypes:true})){const path=join(directory,entry.name);if(entry.isDirectory())visit(path);else files.push(path);}}
 visit('dist');
-const required=['dist/index.html','dist/404.html','dist/favicon.svg','dist/sitemap-index.xml','dist/sitemap.xml','dist/robots.txt','dist/search-index.json',...locales.flatMap(locale=>['dist/'+locale+'/index.html',...['quality','authors','about'].map(page=>'dist/'+locale+'/'+page+'/index.html')])];
+const required=['dist/index.html','dist/404.html','dist/favicon.svg','dist/sitemap-index.xml','dist/sitemap.xml','dist/robots.txt','dist/llms.txt','dist/search-index.json',...locales.flatMap(locale=>['dist/'+locale+'/index.html',...['quality','authors','about'].map(page=>'dist/'+locale+'/'+page+'/index.html')])];
 for(const path of required)assert.ok(existsSync(path),'Missing build output: '+path);
 const decode=text=>text.replace(/&(#x[\da-f]+|#\d+|amp|quot|apos|lt|gt);/gi,(match,entity)=>{
   if(entity.startsWith('#x'))return String.fromCodePoint(parseInt(entity.slice(2),16));
@@ -119,6 +119,9 @@ for(const file of htmlFiles){
 const seoReport=JSON.parse(execFileSync('python3',['scripts/verify-seo.py','--json'],{encoding:'utf8',maxBuffer:64*1024*1024}));
 const indexed=seoReport.urls;
 const sitemap=seoReport.child_sitemaps.map(name=>readFileSync('dist/'+name,'utf8')).join('\n');
+const llmsLinks=[...readFileSync('dist/llms.txt','utf8').matchAll(/\]\((https:\/\/[^)\s]+)\)/g)].map(match=>match[1]);
+assert.ok(llmsLinks.some(url=>url.includes('/en/works/')),'llms.txt lists the works');
+for(const url of llmsLinks) assert.ok(indexed.includes(url),'llms.txt links a page outside the sitemap: '+url);
 const search=read('dist/search-index.json').map(({passagesPath,...entry})=>{
   assert.equal(passagesPath,'search/'+entry.workId+'.json','Unexpected search passage file: '+entry.editionId);
   return {...entry,passages:read('dist/search/'+entry.workId+'.json')[entry.editionId]};
