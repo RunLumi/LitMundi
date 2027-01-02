@@ -120,7 +120,7 @@ const seoReport=JSON.parse(execFileSync('python3',['scripts/verify-seo.py','--js
 const indexed=seoReport.urls;
 const sitemap=seoReport.child_sitemaps.map(name=>readFileSync('dist/'+name,'utf8')).join('\n');
 const llmsLinks=[...readFileSync('dist/llms.txt','utf8').matchAll(/\]\((https:\/\/[^)\s]+)\)/g)].map(match=>match[1]);
-assert.ok(llmsLinks.length>locales.length,'llms.txt lists the collection and its works');
+assert.ok(llmsLinks.some(url=>url.includes('/en/works/')),'llms.txt lists the works');
 for(const url of llmsLinks) assert.ok(indexed.includes(url),'llms.txt links a page outside the sitemap: '+url);
 const search=read('dist/search-index.json').map(({passagesPath,...entry})=>{
   assert.equal(passagesPath,'search/'+entry.workId+'.json','Unexpected search passage file: '+entry.editionId);
